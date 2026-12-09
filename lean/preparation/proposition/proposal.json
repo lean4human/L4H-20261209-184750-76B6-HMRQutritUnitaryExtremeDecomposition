@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\alpha,\\beta\\in\\mathbb C$ satisfy $|\\alpha|=|\\beta|=1/\\sqrt2$",
+      "id": "equal-modulus-parameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ α β : ℂ, ‖α‖ = 1 / Real.sqrt 2 → ‖β‖ = 1 / Real.sqrt 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E_{ij}$ for the standard matrix units in $M_3(\\mathbb C)$ and $A^*$ for conjugate transpose. The matrices and channel of Theorem 2.1 are\n$$\n\\begin{aligned}\nA_1&=\\alpha E_{11}+E_{23}, & A_2&=\\beta E_{13}+E_{32},\\\\\nA_3&=-E_{12}-\\overline\\beta E_{31}, & A_4&=E_{21}+\\overline\\alpha E_{33},\\\\\n\\Phi_{\\alpha,\\beta}(\\rho)&=\\tfrac12\\sum_{k=1}^4 A_k^*\\rho A_k.\n\\end{aligned}\n$$",
+      "id": "kraus-action",
+      "lean_fragment": "/-- The four matrices in Eq. (4), in the order of the paper. -/\nnoncomputable def hmrPaperKraus (α β : ℂ) : Fin 4 → HMRQutritMatrix :=\n  ![!![α, 0, 0; 0, 0, 1; 0, 0, 0],\n    !![0, 0, β; 0, 0, 0; 0, 1, 0],\n    !![0, -1, 0; 0, 0, 0; -star β, 0, 0],\n    !![0, 0, 0; 1, 0, 0; 0, 0, star α]]\n\n/-- The action of Φ on a matrix, with the adjoint on the left. -/\nnoncomputable def hmrPaperChannel (α β : ℂ) (ρ : HMRQutritMatrix) : HMRQutritMatrix :=\n  (1 / 2 : ℂ) • ∑ i, star (hmrPaperKraus α β i) * ρ * hmrPaperKraus α β i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a unitary $U\\in M_3(\\mathbb C)$, a real $\\lambda\\in[0,1]$",
+      "id": "unitary-and-weight",
+      "lean_fragment": "    ∃ (U : HMRQutritMatrix) (λ : ℝ) (ψ : HMRQutritMap),\n      U ∈ Matrix.unitaryGroup (Fin 3) ℂ ∧ 0 ≤ λ ∧ λ ≤ 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target expresses complete positivity by positive semidefiniteness of the unnormalized Choi matrix $C_\\Psi$, with entries $(C_\\Psi)_{(i,j),(k,l)}=(\\Psi(E_{jl}))_{ik}$.",
+      "id": "remainder-and-choi",
+      "lean_fragment": "/-- The unnormalized Choi matrix, indexed by output and input coordinates. -/\nnoncomputable def hmrChoiMatrix (ψ : HMRQutritMap) :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  fun (i, j) (k, l) => ψ (Matrix.single j l 1) i k\n\n/-- Choi's characterization of complete positivity in finite dimension. -/\ndef hmrCompletelyPositive (ψ : HMRQutritMap) : Prop :=\n  (hmrChoiMatrix ψ).PosSemidef\n\ndef hmrTracePreserving (ψ : HMRQutritMap) : Prop :=\n  ∀ ρ, (ψ ρ).trace = ρ.trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a complex-linear, unital, completely positive, trace-preserving map $\\Psi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ of Choi rank $3$ such that",
+      "id": "choi-rank-three",
+      "lean_fragment": "      hmrCompletelyPositive ψ ∧ ψ 1 = 1 ∧ hmrTracePreserving ψ ∧\n      (hmrChoiMatrix ψ).rank = 3 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $\\Psi$ is an extreme point of the UCP set and also an extreme point of the CPT set?",
+      "id": "separate-extremality",
+      "lean_fragment": "      ψ ∈ Set.extremePoints ℝ\n        {θ : HMRQutritMap | hmrCompletelyPositive θ ∧ θ 1 = 1} ∧\n      ψ ∈ Set.extremePoints ℝ\n        {θ : HMRQutritMap | hmrCompletelyPositive θ ∧ hmrTracePreserving θ} ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Phi_{\\alpha,\\beta}(\\rho)=\\lambda U^*\\rho U+(1-\\lambda)\\Psi(\\rho)\n\\qquad\\text{for every }\\rho\\in M_3(\\mathbb C),\n$$",
+      "id": "pointwise-decomposition",
+      "lean_fragment": "      ∀ ρ, hmrPaperChannel α β ρ = (λ : ℂ) • (star U * ρ * U) +\n        ((1 - λ : ℝ) : ℂ) • ψ ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0d95fd5209d68e7571c3ede7df9fab308d0f23a0",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the two-parameter matrix channel from equation (4) and asks for a decomposition as an equality on the full complex matrix algebra, with separate real UCP and CPT extremality.",
+      "credit": "Uffe Haagerup, Magdalena Musat and Mary Beth Ruskai give the positive real example and pose the equal-modulus conjecture. TrureTuring contributors provide the general formal proof in the cited fixed declaration.",
+      "motivation": "The positive real example in section 2.3.1 motivates asking if a unitary conjugation and a rank-three remainder extreme in both convex sets suffice for every complex phase pair of equal modulus.",
+      "statement": "Let $\\alpha,\\beta\\in\\mathbb C$ satisfy $|\\alpha|=|\\beta|=1/\\sqrt2$, and let $\\Phi_{\\alpha,\\beta}$ be the qutrit channel defined below. Does every such pair admit a unitary $U\\in M_3(\\mathbb C)$, a real $\\lambda\\in[0,1]$, and a complex-linear, unital, completely positive, trace-preserving map $\\Psi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ of Choi rank $3$ such that\n$$\n\\Phi_{\\alpha,\\beta}(\\rho)=\\lambda U^*\\rho U+(1-\\lambda)\\Psi(\\rho)\n\\qquad\\text{for every }\\rho\\in M_3(\\mathbb C),\n$$\nand $\\Psi$ is an extreme point of the UCP set and also an extreme point of the CPT set?",
+      "title": "Haagerup–Musat–Ruskai conjecture on decomposing equal-modulus qutrit channels"
+    },
+    "zh": {
+      "contribution": "冻结目标固定公式 (4) 的信道，在全部复矩阵上刻画分解等式，并分别要求余项是 UCP 和 CPT 集合的实凸极端点。",
+      "credit": "Uffe Haagerup、Magdalena Musat 与 Mary Beth Ruskai 给出正实参数特例并提出一般猜想。TrureTuring 贡献者在固定声明中给出一般命题的形式化证明。",
+      "motivation": "论文第 2.3.1 节的正实参数特例引出一般问题：两个参数等模时，任意复相位是否都容许同样类型的分解。",
+      "statement": "设 $\\alpha,\\beta\\in\\mathbb C$ 满足 $|\\alpha|=|\\beta|=1/\\sqrt2$，$\\Phi_{\\alpha,\\beta}$ 为下述三能级量子信道。对每一对这样的参数，是否都存在酉矩阵 $U\\in M_3(\\mathbb C)$、实数 $\\lambda\\in[0,1]$，以及 Choi 秩为 $3$ 的保单位元、完全正、保迹的复线性映射 $\\Psi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$，使得\n$$\n\\Phi_{\\alpha,\\beta}(\\rho)=\\lambda U^*\\rho U+(1-\\lambda)\\Psi(\\rho)\n\\qquad\\text{对所有 }\\rho\\in M_3(\\mathbb C)\n$$\n成立，且 $\\Psi$ 分别为 UCP 集合与 CPT 集合的极端点？",
+      "title": "Haagerup–Musat–Ruskai 等模三能级量子信道分解猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184750-76B6-HMRQutritUnitaryExtremeDecomposition",
+  "review_scope": {
+    "boundary_cases": "The complex phases include equal, opposite and arbitrary independent phases. The closed convex weight interval includes zero and one, and the other properties and equality continue to apply at both endpoints.",
+    "correspondence": {
+      "conclusion": "There exist a unitary, a real convex weight and a rank-three completely positive unital trace-preserving map which is independently extreme in each convex set. The equality holds on all complex input matrices.",
+      "correspondence": "The paper matrix units produce the four Lean literal matrices after reindexing. The two real extreme-point memberships and the universal decomposition equation implement the same remainder and weight as in the paper.",
+      "definitions": "The four paper matrices are rendered in a standard matrix-unit basis. Unitality is identity preservation, trace preservation is pointwise, and complete positivity is expressed by an unnormalized Choi matrix.",
+      "hypotheses": "The two complex parameters independently have modulus one over square root of two. Their squared moduli therefore sum to one, as used to define the source family.",
+      "reviewer": "site-review-IfQUVqHzBz0IFUq58BThoeJ-Fe9d7zrvvfhlkworizg",
+      "scope": "The review covers the original equal-modulus qutrit conjecture. The adjacent questions about entanglement, other families and exact factorization retain their own source coordinates.",
+      "source_statement": "The last paragraph of section 2.3.1 across arXiv pages 7 and 8 conjectures the decomposition for every equal-modulus pair. Theorem 2.1 and equation (4) on page 5 fix the channel."
+    },
+    "dependencies": "The frozen target imports Mathlib and directly defines the four matrices, source action, Choi positivity and trace preservation. The proof citation uses the pinned TrureTuring declaration and its Choi characterization.",
+    "domains": "The parameters are complex numbers, matrices are over the complex numbers indexed by Fin 3, the remainder is complex-linear, and weights and the two convex structures are real.",
+    "nonvacuity": "Both moduli are attained by the paper positive real pair. The paper supplies an example of the claimed decomposition for this pair, and the decomposition equality ranges over a matrix algebra containing all nine matrix units.",
+    "preparer": "site-publication-0d95fd5209d68e7571c3ede7df9fab308d0f23a0",
+    "reviewer": "site-review-IfQUVqHzBz0IFUq58BThoeJ-Fe9d7zrvvfhlkworizg",
+    "source_sha256": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda",
+    "target_digest": "4270c0f3154d8bbacf52d0dd97f0e8a7ffe8df3fed5499e55ffa6cd96e3499c5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Uffe Haagerup",
+      "Magdalena Musat",
+      "Mary Beth Ruskai"
+    ],
+    "locator": "§2.3.1, “Non-extreme cases,” final paragraph, arXiv pp. 7–8. See Theorem 2.1 and Eq. (4), p. 5, for the channel.",
+    "path": "README.md",
+    "prior_credit": "Haagerup, Musat and Ruskai give the decomposition for the positive real equal-parameter case and conjecture it for all equal-modulus pairs. TrureTuring proves the full equal-modulus statement as QutritChannelUnitaryExtremeDecomposition.result.",
+    "revision": "0d95fd5209d68e7571c3ede7df9fab308d0f23a0",
+    "sha256": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda"
+  },
+  "source_digest": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda",
+  "sources": {
+    "README.md": {
+      "sha256": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev HMRQutritMatrix := Matrix (Fin 3) (Fin 3) ℂ\nabbrev HMRQutritMap := HMRQutritMatrix →ₗ[ℂ] HMRQutritMatrix\n\n/-- The four matrices in Eq. (4), in the order of the paper. -/\nnoncomputable def hmrPaperKraus (α β : ℂ) : Fin 4 → HMRQutritMatrix :=\n  ![!![α, 0, 0; 0, 0, 1; 0, 0, 0],\n    !![0, 0, β; 0, 0, 0; 0, 1, 0],\n    !![0, -1, 0; 0, 0, 0; -star β, 0, 0],\n    !![0, 0, 0; 1, 0, 0; 0, 0, star α]]\n\n/-- The action of Φ on a matrix, with the adjoint on the left. -/\nnoncomputable def hmrPaperChannel (α β : ℂ) (ρ : HMRQutritMatrix) : HMRQutritMatrix :=\n  (1 / 2 : ℂ) • ∑ i, star (hmrPaperKraus α β i) * ρ * hmrPaperKraus α β i\n\n/-- The unnormalized Choi matrix, indexed by output and input coordinates. -/\nnoncomputable def hmrChoiMatrix (ψ : HMRQutritMap) :\n    Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ :=\n  fun (i, j) (k, l) => ψ (Matrix.single j l 1) i k\n\n/-- Choi's characterization of complete positivity in finite dimension. -/\ndef hmrCompletelyPositive (ψ : HMRQutritMap) : Prop :=\n  (hmrChoiMatrix ψ).PosSemidef\n\ndef hmrTracePreserving (ψ : HMRQutritMap) : Prop :=\n  ∀ ρ, (ψ ρ).trace = ρ.trace\n\n/-- The equal-modulus conjecture in Haagerup, Musat and Ruskai, §2.3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ α β : ℂ, ‖α‖ = 1 / Real.sqrt 2 → ‖β‖ = 1 / Real.sqrt 2 →\n    ∃ (U : HMRQutritMatrix) (λ : ℝ) (ψ : HMRQutritMap),\n      U ∈ Matrix.unitaryGroup (Fin 3) ℂ ∧ 0 ≤ λ ∧ λ ≤ 1 ∧\n      hmrCompletelyPositive ψ ∧ ψ 1 = 1 ∧ hmrTracePreserving ψ ∧\n      (hmrChoiMatrix ψ).rank = 3 ∧\n      ψ ∈ Set.extremePoints ℝ\n        {θ : HMRQutritMap | hmrCompletelyPositive θ ∧ θ 1 = 1} ∧\n      ψ ∈ Set.extremePoints ℝ\n        {θ : HMRQutritMap | hmrCompletelyPositive θ ∧ hmrTracePreserving θ} ∧\n      ∀ ρ, hmrPaperChannel α β ρ = (λ : ℂ) • (star U * ρ * U) +\n        ((1 - λ : ℝ) : ℂ) • ψ ρ\n",
+    "state": "preparing",
+    "target_digest": "4270c0f3154d8bbacf52d0dd97f0e8a7ffe8df3fed5499e55ffa6cd96e3499c5"
+  },
+  "target_id": "proposition"
+}

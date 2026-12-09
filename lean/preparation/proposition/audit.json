@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value one over square root of two is positive. The condition includes coincident and opposite phases.",
+      "clause": "equal-modulus-parameters",
+      "conclusion": "Every pair satisfying both norm equalities belongs to the domain of the requested decomposition.",
+      "definitions": "Complex absolute value in the paper is the norm on complex numbers in the Lean target.",
+      "dependencies": "Theorem 2.1, equation (4), supplies the family. The final paragraph of section 2.3.1 selects the equal-modulus locus.",
+      "hypotheses": "The two implications require each modulus to equal the real reciprocal of the positive square root of two.",
+      "nonvacuity": "The positive real pair with both entries one over square root of two satisfies both norm hypotheses.",
+      "quantifiers": "The theorem ranges over every ordered pair of complex scalars before introducing any witnesses.",
+      "scope_and_credit": "Haagerup, Musat and Ruskai conjecture the conclusion at arbitrary phases within this three-dimensional locus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite indices zero through three give the four paper operators indexed one through four. Matrix entries use the corresponding zero-based shift.",
+      "clause": "kraus-action",
+      "conclusion": "Lean lists the four matrices in paper order, with the negative signs and conjugated coefficients, and sums adjoint-left products with factor one half.",
+      "definitions": "The matrix units have one in row i and column j. The adjoint is conjugate transpose.",
+      "dependencies": "The frozen channel is defined directly by the action in Theorem 2.1 and equation (4), on paper page 5.",
+      "hypotheses": "The four matrices are defined for complex parameters, and the target selects the two equal-modulus inputs.",
+      "nonvacuity": "The coefficient of the matrix unit in row two and column three of the first operator is one for every parameter pair.",
+      "quantifiers": "The channel uses four operators for each allowed pair and acts by the stated formula on every input matrix.",
+      "scope_and_credit": "The family and its adjoint convention come from the paper. The target fixes this channel for the conjectured decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included in the weight inequalities. The remaining conjuncts still apply at either endpoint.",
+      "clause": "unitary-and-weight",
+      "conclusion": "Membership in the matrix unitary group and the two weak inequalities express the unitary and convex weight constraints.",
+      "definitions": "The first witness is a complex three-by-three unitary, and the second is a scalar in the real closed unit interval.",
+      "dependencies": "The words convex combination in section 2.3.1 give the weight range. The unitary conjugation uses the paper adjoint convention.",
+      "hypotheses": "The witnesses may depend on the two complex parameters satisfying the stated norm equalities.",
+      "nonvacuity": "The identity is a matrix unitary and one quarter lies in the permitted interval. The paper also supplies a decomposition for the positive real pair.",
+      "quantifiers": "For each allowed parameter pair there are witnesses for a unitary, a real weight and the remainder map.",
+      "scope_and_credit": "The authors demonstrate a weight of one quarter in the positive real example. The conjectural statement asks for a convex combination.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paired index runs over nine rows and nine columns. Scaling the Choi matrix by the positive normalization factor preserves positivity and rank.",
+      "clause": "remainder-and-choi",
+      "conclusion": "Choi positivity expresses complete positivity for these finite complex matrix algebras. Equality at the identity gives unitality.",
+      "definitions": "The unnormalized Choi entry at row (i,j) and column (k,l) is the i,k entry of the image of the j,l matrix unit.",
+      "dependencies": "The target lines use Matrix.single, matrix positive semidefiniteness and ordinary trace. Choi characterization connects the positivity predicate to complete positivity.",
+      "hypotheses": "The remainder is an endomorphism of the complex matrix algebra. The target requires Choi positivity, identity preservation and trace preservation.",
+      "nonvacuity": "The identity endomorphism illustrates the three channel properties on this domain. The rank and extremality requirements on the actual witness are additional conjuncts.",
+      "quantifiers": "Each permitted pair has a complex-linear remainder with the stated properties. Trace preservation holds for every input matrix.",
+      "scope_and_credit": "The original conjecture specifies the remainder through both convex sets. The frozen definitions spell out the same channel properties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A rank-two or rank-four remainder fails the equality. Positive normalization of the Choi matrix preserves its rank.",
+      "clause": "choi-rank-three",
+      "conclusion": "The natural-valued rank is equal to three, as required explicitly by the conjecture.",
+      "definitions": "Lean takes matrix rank on the unnormalized Choi matrix of the complex-linear remainder.",
+      "dependencies": "The frozen Choi matrix definition and the finite matrix rank realize the meaning of Choi rank in section 2.3.1.",
+      "hypotheses": "The rank condition accompanies complete positivity, unitality and trace preservation for the remainder.",
+      "nonvacuity": "The paper gives a rank-three remainder for the positive real pair. The rank requirement is a condition on an actual channel witness.",
+      "quantifiers": "The same existential remainder for each parameter pair has Choi rank exactly three.",
+      "scope_and_credit": "Rank three is expressly part of the conjectural decomposition. The general rank-four HMR channel is the channel being decomposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean real convex structure gives the usual extreme-point test on open segments; the endpoints impose no additional test.",
+      "clause": "separate-extremality",
+      "conclusion": "The two memberships require extremality under real convex combinations separately in the full UCP and full CPT sets.",
+      "definitions": "The UCP set requires complete positivity and identity preservation. The CPT set requires complete positivity and trace preservation.",
+      "dependencies": "The paper introduction defines the two convex sets. Section 2.1 relates their extremality to different Kraus product families.",
+      "hypotheses": "The competitors in the UCP condition satisfy the UCP constraints, and the competitors in the CPT condition satisfy the CPT constraints.",
+      "nonvacuity": "The two convex sets each contain the identity channel, and the paper exhibits a Choi-rank-three witness extreme in both for the positive real pair.",
+      "quantifiers": "One and the same remainder lies in each of the two extreme-point sets for every allowed parameter pair.",
+      "scope_and_credit": "Section 2.3.1 attributes separate extremality to the conjectured remainder. The earlier result about the intersection concerns the original HMR channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula includes zero and non-Hermitian matrices and interprets the complementary coefficient as one minus the same weight.",
+      "clause": "pointwise-decomposition",
+      "conclusion": "The equality is oriented from the HMR channel to the convex sum, with the real weights embedded in the complex scalar action.",
+      "definitions": "The right-hand side is the real-weighted sum of adjoint-left unitary conjugation and the remainder map.",
+      "dependencies": "The decomposition uses Theorem 2.1 for the left-hand map and the final paragraph of section 2.3.1 for the requested form.",
+      "hypotheses": "The input matrix is unrestricted. The same unitary, weight and remainder are used throughout the inner universal quantifier.",
+      "nonvacuity": "The input space contains the identity and all matrix units. The positive real example establishes the corresponding equality of maps for one pair.",
+      "quantifiers": "After the witnesses are chosen, the equality must hold for each complex three-by-three input matrix.",
+      "scope_and_credit": "The original paper gives the positive real example and poses the full decomposition conjecture. The fixed TrureTuring result proves the latter.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a74361dbf72f1b16069e60dbd607a84de58b34d19ae1d2b11f0c4779dd38b5bc",
+  "repository": "lean4human/L4H-20261209-184750-76B6-HMRQutritUnitaryExtremeDecomposition",
+  "reviewer_operation": "site-review-IfQUVqHzBz0IFUq58BThoeJ-Fe9d7zrvvfhlkworizg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored README passages cover both complex norm hypotheses, the four paper matrices and their adjoint-left action, all three existential witnesses, the remainder channel properties and Choi rank, separate real UCP and CPT extremality, and the equality for every complex matrix. These obligations together represent the entire conjectural sentence in section 2.3.1 of arXiv:2006.03414v4 (pages 7 and 8), with the channel specified on page 5 by Theorem 2.1 and equation (4).",
+  "source_digest": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda",
+  "target_id": "proposition"
+}
