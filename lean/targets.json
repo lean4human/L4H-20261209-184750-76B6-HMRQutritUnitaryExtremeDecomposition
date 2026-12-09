@@ -24,6 +24,30 @@
           "value": "该猜想问，在这一信道族的等模情形下，任意复相位组合是否都可分解为一个酉共轭与一个在两个凸集合中分别极端的余项。"
         }
       },
+      "review": {
+        "boundary_cases": "The complex phases include equal, opposite and arbitrary independent phases. The closed convex weight interval includes zero and one, and the other properties and equality continue to apply at both endpoints.",
+        "correspondence": {
+          "conclusion": "There exist a unitary, a real convex weight and a rank-three completely positive unital trace-preserving map which is independently extreme in each convex set. The equality holds on all complex input matrices.",
+          "correspondence": "The paper matrix units produce the four Lean literal matrices after reindexing. The two real extreme-point memberships and the universal decomposition equation implement the same remainder and weight as in the paper.",
+          "definitions": "The four paper matrices are rendered in a standard matrix-unit basis. Unitality is identity preservation, trace preservation is pointwise, and complete positivity is expressed by an unnormalized Choi matrix.",
+          "hypotheses": "The two complex parameters independently have modulus one over square root of two. Their squared moduli therefore sum to one, as used to define the source family.",
+          "reviewer": "site-review-IfQUVqHzBz0IFUq58BThoeJ-Fe9d7zrvvfhlkworizg",
+          "scope": "The review covers the original equal-modulus qutrit conjecture. The adjacent questions about entanglement, other families and exact factorization retain their own source coordinates.",
+          "source_statement": "The last paragraph of section 2.3.1 across arXiv pages 7 and 8 conjectures the decomposition for every equal-modulus pair. Theorem 2.1 and equation (4) on page 5 fix the channel."
+        },
+        "dependencies": "The frozen target imports Mathlib and directly defines the four matrices, source action, Choi positivity and trace preservation. The proof citation uses the pinned TrureTuring declaration and its Choi characterization.",
+        "domains": "The parameters are complex numbers, matrices are over the complex numbers indexed by Fin 3, the remainder is complex-linear, and weights and the two convex structures are real.",
+        "evidence": {
+          "audit_sha256": "31d6e37849a92914669636ead0a367ce51fc0753aada55e92b62101c67c929a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a74361dbf72f1b16069e60dbd607a84de58b34d19ae1d2b11f0c4779dd38b5bc"
+        },
+        "nonvacuity": "Both moduli are attained by the paper positive real pair. The paper supplies an example of the claimed decomposition for this pair, and the decomposition equality ranges over a matrix algebra containing all nine matrix units.",
+        "preparer": "site-publication-0d95fd5209d68e7571c3ede7df9fab308d0f23a0",
+        "reviewer": "site-review-IfQUVqHzBz0IFUq58BThoeJ-Fe9d7zrvvfhlkworizg",
+        "source_sha256": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda",
+        "target_digest": "4270c0f3154d8bbacf52d0dd97f0e8a7ffe8df3fed5499e55ffa6cd96e3499c5"
+      },
       "source": {
         "authors": [
           "Uffe Haagerup",
@@ -36,7 +60,7 @@
         "revision": "0d95fd5209d68e7571c3ede7df9fab308d0f23a0",
         "sha256": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4270c0f3154d8bbacf52d0dd97f0e8a7ffe8df3fed5499e55ffa6cd96e3499c5"
     }
   }
