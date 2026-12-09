@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184750-76B6-HMRQutritUnitaryExtremeDecomposition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\alpha,\\beta\\in\\mathbb C$ satisfy $|\\alpha|=|\\beta|=1/\\sqrt2$, and let $\\Phi_{\\alpha,\\beta}$ be the qutrit channel defined below. Does every such pair admit a unitary $U\\in M_3(\\mathbb C)$, a real $\\lambda\\in[0,1]$, and a complex-linear, unital, completely positive, trace-preserving map $\\Psi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$ of Choi rank $3$ such that\n$$\n\\Phi_{\\alpha,\\beta}(\\rho)=\\lambda U^*\\rho U+(1-\\lambda)\\Psi(\\rho)\n\\qquad\\text{for every }\\rho\\in M_3(\\mathbb C),\n$$\nand $\\Psi$ is an extreme point of the UCP set and also an extreme point of the CPT set?",
+          "title": "Haagerup–Musat–Ruskai conjecture on decomposing equal-modulus qutrit channels",
+          "value": "The conjecture asks whether a unitary conjugation and a remainder that is separately extreme in both convex sets suffice for every complex phase pair at the equal-modulus point of the family."
+        },
+        "zh": {
+          "statement": "设 $\\alpha,\\beta\\in\\mathbb C$ 满足 $|\\alpha|=|\\beta|=1/\\sqrt2$，$\\Phi_{\\alpha,\\beta}$ 为下述三能级量子信道。对每一对这样的参数，是否都存在酉矩阵 $U\\in M_3(\\mathbb C)$、实数 $\\lambda\\in[0,1]$，以及 Choi 秩为 $3$ 的保单位元、完全正、保迹的复线性映射 $\\Psi\\colon M_3(\\mathbb C)\\to M_3(\\mathbb C)$，使得\n$$\n\\Phi_{\\alpha,\\beta}(\\rho)=\\lambda U^*\\rho U+(1-\\lambda)\\Psi(\\rho)\n\\qquad\\text{对所有 }\\rho\\in M_3(\\mathbb C)\n$$\n成立，且 $\\Psi$ 分别为 UCP 集合与 CPT 集合的极端点？",
+          "title": "Haagerup–Musat–Ruskai 等模三能级量子信道分解猜想",
+          "value": "该猜想问，在这一信道族的等模情形下，任意复相位组合是否都可分解为一个酉共轭与一个在两个凸集合中分别极端的余项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Uffe Haagerup",
+          "Magdalena Musat",
+          "Mary Beth Ruskai"
+        ],
+        "locator": "§2.3.1, “Non-extreme cases,” final paragraph, arXiv pp. 7–8. See Theorem 2.1 and Eq. (4), p. 5, for the channel.",
+        "path": "README.md",
+        "prior_credit": "Haagerup, Musat and Ruskai give the decomposition for the positive real equal-parameter case and conjecture it for all equal-modulus pairs. TrureTuring proves the full equal-modulus statement as QutritChannelUnitaryExtremeDecomposition.result.",
+        "revision": "0d95fd5209d68e7571c3ede7df9fab308d0f23a0",
+        "sha256": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda"
+      },
+      "state": "preparing",
+      "target_digest": "4270c0f3154d8bbacf52d0dd97f0e8a7ffe8df3fed5499e55ffa6cd96e3499c5"
+    }
+  }
 }
