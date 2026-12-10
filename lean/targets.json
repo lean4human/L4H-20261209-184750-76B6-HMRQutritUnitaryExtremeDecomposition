@@ -33,11 +33,11 @@
         "locator": "§2.3.1, “Non-extreme cases,” final paragraph, arXiv pp. 7–8. See Theorem 2.1 and Eq. (4), p. 5, for the channel.",
         "path": "README.md",
         "prior_credit": "Haagerup, Musat and Ruskai give the decomposition for the positive real equal-parameter case and conjecture it for all equal-modulus pairs. TrureTuring proves the full equal-modulus statement as QutritChannelUnitaryExtremeDecomposition.result.",
-        "revision": "0d95fd5209d68e7571c3ede7df9fab308d0f23a0",
-        "sha256": "6d72dafd04542ebcef8964af89f6a14008aad91e4041423abc522d5b9be72bda"
+        "revision": "29be414022cd7b6785a0b392cf2075ccae8b6907",
+        "sha256": "9287abb0a0c29624b0ad7198c77c86afd41533cee04c2fc69180f18cf34eee4f"
       },
       "state": "preparing",
-      "target_digest": "4270c0f3154d8bbacf52d0dd97f0e8a7ffe8df3fed5499e55ffa6cd96e3499c5"
+      "target_digest": "3567251288646b907dc561462fd10599afc773104a4c4fc3decb868bdfd61a03"
     }
   }
 }
