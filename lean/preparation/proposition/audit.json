@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero parameters and unit-modulus single parameters lie outside the two equalities. Negative and nonreal phases remain included.",
+      "clause": "parameters",
+      "conclusion": "A decomposition must be produced for each allowed pair, including arbitrary independent complex phases.",
+      "definitions": "The complex norm is the absolute value, and Real.sqrt 2 is the positive real square root in the paper.",
+      "dependencies": "The domain and norm use Mathlib complex numbers and real square root. No source-specific theorem is imported in Target.",
+      "hypotheses": "The two consecutive implications require precisely the two equal-modulus equations, which entail the unit-sphere condition in Theorem 2.1.",
+      "nonvacuity": "The pair α = β = 1/√2 is an admissible pair explicitly discussed on page 7, so the premise is satisfiable.",
+      "quantifiers": "Every ordered pair of complex parameters is universally quantified before any decomposition witnesses are chosen.",
+      "scope_and_credit": "The final paragraph of §2.3.1 extends the positive real example to every equal-modulus pair, and retains the authors’ original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum always contains four summands. Matrix arguments include zero, identity, arbitrary non-Hermitian matrices and all matrix units.",
+      "clause": "paper-channel",
+      "conclusion": "Each entry of the four matrices agrees with Eq. (4), including the two negative entries in A3 and the conjugates in A3 and A4. The factor 1/2 and left adjoint agree with Theorem 2.1.",
+      "definitions": "Fin 3 represents the three source basis positions using zero-based indices. Fin 4 enumerates A1 through A4 in source order, and star denotes complex conjugation or matrix adjoint according to its argument.",
+      "dependencies": "Mathlib matrix literals, star, scalar action, multiplication and finite sum provide the definitions. The source archive records the conjugation bars that plain PDF text extraction can obscure.",
+      "hypotheses": "The channel formula is defined for all complex parameters. The equal-modulus conditions in the target ensure the source family has |α|²+|β|²=1.",
+      "nonvacuity": "The source gives a channel at the admissible positive real pair. Each Kraus matrix also contains a fixed nonzero matrix unit.",
+      "quantifiers": "For each α and β the definition gives four matrices, and its matrix action is defined for every ρ.",
+      "scope_and_credit": "The four operators and the channel are from Theorem 2.1 and Eq. (4), page 5 of the authors’ arXiv v4. The target addresses their subsequent equal-modulus question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints zero and one are allowed by the ordinary definition of convex combination. All rank and extremality conditions continue to apply at the endpoints.",
+      "clause": "witnesses",
+      "conclusion": "The real coefficient and its complement give a convex combination of the unitary conjugation and the remainder.",
+      "definitions": "HMRQutritMatrix is a complex matrix indexed by Fin 3 twice. Matrix.unitaryGroup gives the standard condition of inverse equal to conjugate transpose.",
+      "dependencies": "Mathlib unitaryGroup, real order and complex scalar coercion encode the objects without additional assumptions.",
+      "hypotheses": "For an admissible parameter pair, all witness conditions must be met together, with a real scalar weight between zero and one.",
+      "nonvacuity": "The interval contains interior weights such as the one-quarter in the source example. The unitary group contains the identity, so both witness domains are populated.",
+      "quantifiers": "The unitary matrix, scalar weight and remainder are simultaneous existential witnesses permitted to depend on both parameters.",
+      "scope_and_credit": "The source page 7 writes a one-quarter unitary term for the positive real pair and asks for a convex decomposition for all phases. The frozen target preserves the existential weight in that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Linearity includes zero inputs and complex scalar multiples. Trace preservation applies to arbitrary matrices, including non-Hermitian ones.",
+      "clause": "remainder-positivity",
+      "conclusion": "The target requires a unital, completely positive, trace-preserving endomorphism with the complex linearity built into its type.",
+      "definitions": "HMRQutritMap is the type of complex-linear endomorphisms of the three-by-three complex matrix algebra. The predicates below impose its channel conditions.",
+      "dependencies": "The complex-linear map type uses Mathlib LinearMap. Complete positivity is expressed through the finite-dimensional Choi characterization in the next clause.",
+      "hypotheses": "The remainder is quantified with the unitary and scalar under the two modulus premises and carries the three channel properties as conjuncts.",
+      "nonvacuity": "The identity linear map supplies an example of the underlying map type and standard channel conditions. The rank-three condition is a separate explicit obligation.",
+      "quantifiers": "One existential complex-linear map ψ on the full matrix algebra is shared by all the conditions in the target.",
+      "scope_and_credit": "The paper’s UCP and CPT definitions are on page 3. Membership in both extreme-point sets entails both unitality and trace preservation as well as complete positivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Choi criterion includes singular positive semidefinite matrices, which is necessary for the specified rank of three in a nine-dimensional matrix.",
+      "clause": "choi-positivity",
+      "conclusion": "Positive semidefiniteness of the Choi matrix is equivalent to complete positivity, and the target expressly requires hmrCompletelyPositive ψ.",
+      "definitions": "The row is (i,j), the column (k,l) and E_jl is Matrix.single j l 1. The resulting nine-by-nine matrix uses the unnormalized Choi convention.",
+      "dependencies": "The target uses Mathlib PosSemidef. The existing solution invokes MatrixMap.choi_PSD_iff_CP_map to connect this convention with the upstream complete-positivity predicate.",
+      "hypotheses": "Choi’s theorem applies to complex-linear maps between finite-dimensional full matrix algebras, exactly the type HMRQutritMap.",
+      "nonvacuity": "This convention is valid for all linear maps on the fixed matrix space. The source’s positive real example shows that the intended channel properties are attainable.",
+      "quantifiers": "For every pair of row and column indices in Fin 3 × Fin 3, the Choi matrix entry is determined by the same linear map ψ.",
+      "scope_and_credit": "Page 3 and §2.1 use completely positive maps and Choi rank. The particular unnormalized Choi coordinate convention is an equivalent formalization documented in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace equality includes zero, all matrix units, and matrices of arbitrary trace. The unit condition uses the full identity matrix.",
+      "clause": "unital-trace",
+      "conclusion": "The same remainder preserves identity and trace, so it belongs to both of the convex sets specified in the conjecture.",
+      "definitions": "The matrix 1 is the identity of M3(C), and trace is the ordinary complex matrix trace. Preservation of normalized trace on this fixed dimension is equivalent.",
+      "dependencies": "Mathlib trace and identity operate on square complex matrices and the predicate hmrTracePreserving is defined in this target.",
+      "hypotheses": "The conclusion of wishpool_target_prop explicitly includes hmrCompletelyPositive ψ ∧ ψ 1 = 1 ∧ hmrTracePreserving ψ.",
+      "nonvacuity": "The domain has a nonzero identity of trace three. The source supplies the positive-real remainder as a UCPT map of the required kind.",
+      "quantifiers": "Trace preservation is universally quantified over the same complex matrix domain. Unitality is the identity equality for the single remainder.",
+      "scope_and_credit": "The two properties follow from the paper’s UCP and CPT membership requirements and are explicitly stated here to expose the full obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero, one, two, and ranks above three do not meet this equality. Scalar Choi normalization by 1/3 leaves rank unchanged.",
+      "clause": "rank",
+      "conclusion": "The Choi matrix has rank exactly three, which preserves the rank specified in the authors’ question.",
+      "definitions": "The rank is the matrix rank of the nine-by-nine unnormalized Choi matrix, as defined in the assumptions.",
+      "dependencies": "The rank uses Mathlib matrix rank over ℂ and the Choi matrix constructed from the linear map.",
+      "hypotheses": "The remainder also satisfies the completely positive, unital, and trace-preserving conditions, simultaneously with the rank equation.",
+      "nonvacuity": "The text on pages 7–8 explicitly gives a rank-three remainder for the positive real pair, so rank three is compatible with the channel properties.",
+      "quantifiers": "The natural-valued rank condition concerns the single existential remainder at every allowed parameter pair.",
+      "scope_and_credit": "This is the rank-three requirement in the conjecture spanning pages 7–8, together with the rank definition on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition of extreme points uses real convex combinations with the usual nontrivial weights. Neither convex set imposes a fixed Choi rank on comparison points.",
+      "clause": "separate-extremality",
+      "conclusion": "The two independent memberships require separate extremality in the full UCP and full CPT convex sets, as stated in the source.",
+      "definitions": "The first set consists of all completely positive unital maps. The second consists of all completely positive trace-preserving maps. Set.extremePoints ℝ uses the ordinary real convex structure.",
+      "dependencies": "Mathlib Set.extremePoints ℝ operates on the underlying real scalar structure of the complex-linear maps. Choi positivity and the two explicit preservation predicates define the convex sets.",
+      "hypotheses": "Under the two modulus assumptions the witness has both extremal properties, with no restriction of the test maps to a chosen Kraus family.",
+      "nonvacuity": "Both sets contain the identity channel and have a nonempty intersection. The positive-real source example gives a remainder separately extreme in both.",
+      "quantifiers": "Both memberships are conjunctive conditions on the same ψ. Each set ranges over every complex-linear endomorphism with its defining conditions.",
+      "scope_and_credit": "Section 2.1 and the last paragraph of §2.3.1 distinguish the two full convex sets and the UCPT intersection. The frozen theorem captures exactly the stated separate extremality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula also includes zero, identity, non-Hermitian inputs and the endpoint coefficients. Both real coefficients are nonnegative and sum to one.",
+      "clause": "decomposition",
+      "conclusion": "The target gives the affirmative proposition requested by the original conjecture, namely equality of the two channel actions for every complex matrix.",
+      "definitions": "Unitary conjugation is U*ρU, and hmrPaperChannel denotes the four-operator channel. Real weights are coerced to complex scalars for scalar multiplication of matrices.",
+      "dependencies": "Only the target definitions and Mathlib matrix operations occur in this equality. The fixed upstream result has precisely the same matrix identity.",
+      "hypotheses": "The equality uses the same U, real weight and ψ satisfying all preceding conjuncts for each allowed α,β.",
+      "nonvacuity": "The authors display the equality with weight one-quarter for the positive real pair at page 7. The full universal equality is the substantive conjecture.",
+      "quantifiers": "The existential witnesses precede the universal quantifier on ρ, so the decomposition holds simultaneously on every input matrix.",
+      "scope_and_credit": "The source calls this a convex combination of a unitary conjugation and a rank-three map extreme in both sets. The Lean target spells out equality of maps pointwise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e21f3aaccd5d61672e53ae7d80cbf014c4b69860aac9f547b633bd906732aa3",
+  "repository": "lean4human/L4H-20261209-184750-76B6-HMRQutritUnitaryExtremeDecomposition",
+  "reviewer_operation": "site-review-nC-jhJP7m0PmZFZtl93m7uP1gZlhvp9dTaLxaP3ZNtA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors’ final sentence of §2.3.1 on pages 7–8 supplies the two modulus conditions, convex decomposition, exact Choi rank and separate UCP and CPT extremality. Eq. (4) and Theorem 2.1 on page 5 specify the four operators and adjoint-on-left channel action. Pages 3 and 5 specify the convex sets, matrix domain and rank. The nine anchored clauses cover the complete registered conjecture, including the complex-linear map domain, Choi positivity characterization, identity and trace conditions, precise quantifiers and pointwise equality. The bilingual statements agree and the alpha-renaming changes only the spelling of the bound real weight. Independent questions in later sections have distinct coordinates recorded in the accompanying evidence.",
+  "source_digest": "9287abb0a0c29624b0ad7198c77c86afd41533cee04c2fc69180f18cf34eee4f",
+  "target_id": "proposition"
+}
