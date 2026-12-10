@@ -31,13 +31,13 @@ def hmrTracePreserving (ψ : HMRQutritMap) : Prop :=
 /-- The equal-modulus conjecture in Haagerup, Musat and Ruskai, §2.3.1. -/
 def wishpool_target_prop : Prop :=
   ∀ α β : ℂ, ‖α‖ = 1 / Real.sqrt 2 → ‖β‖ = 1 / Real.sqrt 2 →
-    ∃ (U : HMRQutritMatrix) (λ : ℝ) (ψ : HMRQutritMap),
-      U ∈ Matrix.unitaryGroup (Fin 3) ℂ ∧ 0 ≤ λ ∧ λ ≤ 1 ∧
+    ∃ (U : HMRQutritMatrix) (weight : ℝ) (ψ : HMRQutritMap),
+      U ∈ Matrix.unitaryGroup (Fin 3) ℂ ∧ 0 ≤ weight ∧ weight ≤ 1 ∧
       hmrCompletelyPositive ψ ∧ ψ 1 = 1 ∧ hmrTracePreserving ψ ∧
       (hmrChoiMatrix ψ).rank = 3 ∧
       ψ ∈ Set.extremePoints ℝ
         {θ : HMRQutritMap | hmrCompletelyPositive θ ∧ θ 1 = 1} ∧
       ψ ∈ Set.extremePoints ℝ
         {θ : HMRQutritMap | hmrCompletelyPositive θ ∧ hmrTracePreserving θ} ∧
-      ∀ ρ, hmrPaperChannel α β ρ = (λ : ℂ) • (star U * ρ * U) +
-        ((1 - λ : ℝ) : ℂ) • ψ ρ
+      ∀ ρ, hmrPaperChannel α β ρ = (weight : ℂ) • (star U * ρ * U) +
+        ((1 - weight : ℝ) : ℂ) • ψ ρ

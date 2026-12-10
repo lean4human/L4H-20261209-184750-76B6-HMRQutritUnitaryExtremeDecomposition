@@ -25,6 +25,25 @@ A_3&=-E_{12}-\overline\beta E_{31}, & A_4&=E_{21}+\overline\alpha E_{33},\\
 $$
 UCP is the set of unital completely positive maps on $M_3(\mathbb C)$, and CPT is the set of completely positive trace-preserving maps on the same algebra. Extremality is taken with respect to real convex combinations in each set. The Choi rank is the rank of the Choi matrix. The Lean target expresses complete positivity by positive semidefiniteness of the unnormalized Choi matrix $C_\Psi$, with entries $(C_\Psi)_{(i,j),(k,l)}=(\Psi(E_{jl}))_{ik}$.
 
+## Source attribution
+
+Authors: Uffe Haagerup, Magdalena Musat, Mary Beth Ruskai
+
+Location: §2.3.1, “Non-extreme cases,” final paragraph, arXiv pp. 7–8. See Theorem 2.1 and Eq. (4), p. 5, for the channel.
+
+Haagerup, Musat and Ruskai give the decomposition for the positive real equal-parameter case and conjecture it for all equal-modulus pairs. TrureTuring proves the full equal-modulus statement as QutritChannelUnitaryExtremeDecomposition.result.
+
+Previous manuscript commit: `0d95fd5209d68e7571c3ede7df9fab308d0f23a0`
+
+## 中文题面
+
+设 $\alpha,\beta\in\mathbb C$ 满足 $|\alpha|=|\beta|=1/\sqrt2$，$\Phi_{\alpha,\beta}$ 为下述三能级量子信道。对每一对这样的参数，是否都存在酉矩阵 $U\in M_3(\mathbb C)$、实数 $\lambda\in[0,1]$，以及 Choi 秩为 $3$ 的保单位元、完全正、保迹的复线性映射 $\Psi\colon M_3(\mathbb C)\to M_3(\mathbb C)$，使得
+$$
+\Phi_{\alpha,\beta}(\rho)=\lambda U^*\rho U+(1-\lambda)\Psi(\rho)
+\qquad\text{对所有 }\rho\in M_3(\mathbb C)
+$$
+成立，且 $\Psi$ 分别为 UCP 集合与 CPT 集合的极端点？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
