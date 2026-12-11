@@ -24,6 +24,30 @@
           "value": "该猜想问，在这一信道族的等模情形下，任意复相位组合是否都可分解为一个酉共轭与一个在两个凸集合中分别极端的余项。"
         }
       },
+      "review": {
+        "boundary_cases": "Arbitrary complex phases are included under both modulus equalities. The endpoints of the real convex interval are allowed, with every other witness property still required. Equality is on all matrices including zero and non-Hermitian inputs.",
+        "correspondence": {
+          "conclusion": "For every such pair there are U, a real weight in [0,1] and one complex-linear remainder with the three channel properties, rank three, separate extremality in each convex set, and equality for every complex matrix.",
+          "correspondence": "The decoded publication statements and assumptions in both languages, the frozen README, the corrected Target and the fixed result agree in their matrix entries, domains, quantifier order, hypotheses and conclusion. The spelling weight replaces the original Lean binder λ while retaining all mathematical occurrences.",
+          "definitions": "Theorem 2.1 and Eq. (4) give the exact four Kraus matrices and the factor 1/2. Sections 1 and 2.1 define UCP, CPT and Choi rank. The frozen target uses the equivalent finite-dimensional unnormalized Choi positivity predicate.",
+          "hypotheses": "The matrix dimension is three and α,β are arbitrary complex numbers independently constrained by the two stated norm equalities. Those equalities yield the family normalization |α|²+|β|²=1.",
+          "reviewer": "site-review-nC-jhJP7m0PmZFZtl93m7uP1gZlhvp9dTaLxaP3ZNtA",
+          "scope": "The registration covers precisely the conjecture at the end of §2.3.1. The authors’ positive real case supplies context. The distinct optimality, rank-one-projection and factorizability conjectures in later sections require their own review.",
+          "source_statement": "The paper asks in §2.3.1, arXiv pages 7–8, whether every equal-modulus HMR channel is a convex combination of a unitary conjugation and a Choi-rank-three map separately extreme in UCP and CPT."
+        },
+        "dependencies": "The Target imports Mathlib and defines its own Kraus action, Choi matrix, complete positivity and trace preservation. The reference proof uses the fixed TrureTuring result and its Choi equivalence. Pinned elaboration and proof verification remain the responsibility of the official topic CI.",
+        "domains": "Complex numbers, real weights and complex-linear maps on the entire matrix algebra indexed by Fin 3. Choi rows and columns are pairs of three-element indices and real convex combinations define extremality.",
+        "evidence": {
+          "audit_sha256": "40dba6dc84c360f57564211110662e5a3d22030ae78fd633532edf6df843f0ba",
+          "owner_pull_request": 2,
+          "proposal_sha256": "5e21f3aaccd5d61672e53ae7d80cbf014c4b69860aac9f547b633bd906732aa3"
+        },
+        "nonvacuity": "The positive-real pair α=β=1/√2 is explicitly treated in the paper, so the parameter premises are realizable. The source constructs a rank-three doubly extreme remainder at this pair.",
+        "preparer": "site-publication-29be414022cd7b6785a0b392cf2075ccae8b6907",
+        "reviewer": "site-review-nC-jhJP7m0PmZFZtl93m7uP1gZlhvp9dTaLxaP3ZNtA",
+        "source_sha256": "9287abb0a0c29624b0ad7198c77c86afd41533cee04c2fc69180f18cf34eee4f",
+        "target_digest": "3567251288646b907dc561462fd10599afc773104a4c4fc3decb868bdfd61a03"
+      },
       "source": {
         "authors": [
           "Uffe Haagerup",
@@ -36,7 +60,7 @@
         "revision": "29be414022cd7b6785a0b392cf2075ccae8b6907",
         "sha256": "9287abb0a0c29624b0ad7198c77c86afd41533cee04c2fc69180f18cf34eee4f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3567251288646b907dc561462fd10599afc773104a4c4fc3decb868bdfd61a03"
     }
   }
