@@ -5,7 +5,7 @@ import D5.S3.Quantum.QuantumChannels.QutritChannelUnitaryExtremeDecomposition
 open scoped ComplexOrder
 open D5.S3.Quantum.Foundation.FiniteKrausChannel.PhyslibLeaf
 open D5.S3.Quantum.QuantumChannels.QutritChannelUnitaryExtremeDecomposition
-  (result IsUnital hmrChannel hmrKraus)
+  (result hmrChannel hmrKraus)
 
 private theorem hmr_cp_iff (ψ : HMRQutritMap) :
     hmrCompletelyPositive ψ ↔ MatrixMap.IsCompletelyPositive ψ := by
@@ -18,7 +18,8 @@ theorem wishpool_solution : wishpool_target_prop := by
     result α β hα hβ
   refine ⟨U, weight, ψ, hU, hweight₀, hweight₁, (hmr_cp_iff ψ).mpr hcp,
     hunital, htrace, hrank, ?_, ?_, ?_⟩
-  · simpa only [hmr_cp_iff, IsUnital] using hucp
+  · simpa only [hmr_cp_iff,
+      D5.S3.Quantum.QuantumChannels.QutritChannelUnitaryExtremeDecomposition.IsUnital] using hucp
   · simpa only [hmr_cp_iff, hmrTracePreserving, MatrixMap.IsTracePreserving] using hcpt
   · intro ρ
     simpa only [hmrPaperChannel, hmrPaperKraus, hmrChannel, hmrKraus, MatrixMap.of_kraus,
